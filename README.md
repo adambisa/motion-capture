@@ -6,7 +6,7 @@ A webcam motion tracker. OpenCV in Python finds what moves, follows each thing w
 its own ID, and a small neural network names it. Your browser only provides the
 camera and draws the boxes.
 
-**Try it:** the live demo runs on the Motion Detection page of my portfolio, or locally in a minute (see [Run it](#run-it)).
+**Try it:** it runs locally in a minute (see [Run it](#run-it)). There is no hosted demo yet.
 
 ## How it grew
 
