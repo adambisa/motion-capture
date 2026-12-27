@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch my neural network see your hand</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Watch my neural network see your hand</h1>
+      <p class="intro">
+        I trained it from scratch to find hands. It has 288,821 parameters and runs in this
+        page, so your video never leaves your device.
+      </p>
+      <div class="actions">
+        <button type="button" id="camera" class="primary">Use my camera</button>
+        <span id="message" role="status">Loading the network…</span>
+      </div>
+    </header>
+
+    <section id="picture" aria-label="Camera with tracked hands">
+      <canvas id="view"></canvas>
+      <p id="caption"></p>
+    </section>
+
+    <section id="inspector" aria-label="Inside the selected layer">
+      <div id="maps"><canvas id="mosaic"></canvas><span id="marker" hidden></span></div>
+      <div class="about">
+        <h2 id="layer-name"></h2>
+        <p id="layer-text"></p>
+        <p class="hint">Point at a map to lay it over the camera. Brighter means further from that filter’s usual level.</p>
+      </div>
+    </section>
+
+    <nav id="stack" aria-label="Layers of the network, from picture to answer"></nav>
+  </body>
+</html>

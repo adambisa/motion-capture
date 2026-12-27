@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "moduleDetection": "force"
   },
-  "include": ["web/app.js"]
+  "include": ["web/app.js", "demo/*.js"]
 }

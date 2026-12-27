@@ -6,3 +6,4 @@ __pycache__/
 node_modules/
 models/
 times.csv
+demo/vendor/

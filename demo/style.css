@@ -1,0 +1,230 @@
+/* Sometype Mono (SIL Open Font License), served from here so no visitor data goes elsewhere. */
+@font-face {
+  font-family: 'Sometype Mono';
+  src: url('sometype-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0d0d0d;
+  --paper: #ecebe6;
+  --accent: #ff4a1c;
+  --muted: #a3a29b;
+  --rule: #3a3a38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* What is left for the camera and maps once the header and the row of layers have their space. */
+  --room: max(240px, calc(100dvh - 380px));
+  padding: clamp(16px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 16px clamp(16px, 2vw, 28px);
+  background: var(--ink);
+  color: var(--paper);
+  font: 14px/1.5 'Sometype Mono', ui-monospace, Menlo, monospace;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+h1 {
+  font-size: clamp(26px, 2.7vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.intro {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+#message,
+.hint {
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 10px 18px;
+}
+
+.primary:hover {
+  background: var(--paper);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Camera and maps share one row and keep the camera's shape. */
+#picture,
+#inspector {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#view {
+  width: min(100%, calc(var(--room) * var(--ratio, 1.33)));
+}
+
+#caption {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#maps {
+  position: relative;
+  align-self: flex-start;
+  width: min(100%, calc((var(--room) - 90px) * var(--ratio, 1.33)));
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+#mosaic {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+#marker {
+  position: absolute;
+  outline: 2px solid var(--paper);
+  pointer-events: none;
+}
+
+.about {
+  display: grid;
+  gap: 4px;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* The network drawn as sheets standing in a row: small sheets are coarse layers. */
+#stack {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: end;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+
+#stack button {
+  display: grid;
+  grid-template-rows: clamp(70px, 15dvh, 150px) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  perspective: 700px;
+}
+
+#stack canvas {
+  width: calc(var(--size) * 150%);
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform: rotateY(-48deg);
+  transition: transform 0.25s ease-out;
+}
+
+#stack button:hover canvas,
+#stack button[aria-current='true'] canvas {
+  transform: rotateY(-14deg);
+}
+
+#stack button:hover,
+#stack button[aria-current='true'] {
+  color: var(--paper);
+}
+
+#stack button[aria-current='true'] span {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+#stack span {
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  body {
+    --room: 56dvh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The row of layers goes between the camera and the maps it controls. */
+  #stack {
+    order: 1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  #stack button {
+    grid-template-rows: 60px auto;
+  }
+
+  #inspector {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stack canvas {
+    transition: none;
+  }
+}
