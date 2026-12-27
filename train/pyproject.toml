@@ -28,7 +28,7 @@ pythonpath = ["."]
 extend = "../pyproject.toml"
 
 [tool.ruff.lint.isort]
-known-first-party = ["handnet", "motion"]
+known-first-party = ["carnet", "handnet", "motion"]
 
 [tool.ruff.lint.pep8-naming]
 ignore-names = ["F"]  # torch.nn.functional as F is the convention

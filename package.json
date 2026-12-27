@@ -1,16 +1,19 @@
 {
   "name": "motion-capture-web",
   "private": true,
-  "description": "Dev tools only: lint and type-check the plain-JS client in web/.",
+  "description": "Lint and type-check the plain-JS clients, and serve the browser demo in demo/.",
   "type": "module",
   "scripts": {
-    "lint": "eslint web",
-    "typecheck": "tsc -p tsconfig.json"
+    "lint": "eslint web demo",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test tests/demo/*.test.js",
+    "demo": "node scripts/demo-vendor.js && python3 -m http.server 8123 --bind 127.0.0.1 --directory demo"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "onnxruntime-web": "1.31.1",
     "typescript": "7.1.2"
   }
 }
