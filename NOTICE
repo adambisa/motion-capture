@@ -8,6 +8,14 @@ web/fonts/sometype-mono-latin.woff2 is Sometype Mono, designed by Ryoichi Tsunek
 Copyright 2018 The Sometype Mono Project Authors (https://github.com/googlefonts/sometype-mono),
 licensed under the SIL Open Font License 1.1: https://openfontlicense.org
 
-weights/hand.onnx is HandNet, trained for this project on a subset of HaGRIDv2
+The browser demo (demo/) runs its model with ONNX Runtime Web
+(https://github.com/microsoft/onnxruntime), Copyright (c) Microsoft Corporation, MIT licence.
+It is not included in this repository; `npm run demo` copies it from node_modules.
+
+weights/hand.onnx (and the copies in demo/model/) is HandNet, trained for this project on a subset of HaGRIDv2
 (https://github.com/hukenovs/hagrid) and released under HaGRID's share-alike
 licence; see weights/LICENSE.
+
+The car network (train/carnet/) is trained on a subset of Songdo Vision, R. Fonod et al. 2025
+(https://doi.org/10.5281/zenodo.13828407), CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). No photos are included in this repository.

@@ -77,6 +77,48 @@ are often unnamed. Large flat-coloured objects moving slowly can be partly absor
 the background, because their middle shows no change from frame to frame. Prediction
 assumes steady speed, so a box overshoots slightly when someone stops dead.
 
+## Watch the network work
+
+[`demo/`](demo) shows the hand detector from the inside: the camera with tracked hands, and
+beside it the network's own layers, live. It runs entirely in the browser, so there is no
+server and the video never leaves the device.
+
+```bash
+npm ci && npm run demo     # then open http://localhost:8123
+```
+
+`npm run demo` first copies ONNX Runtime Web into `demo/vendor/`. After that, `demo/` is a
+complete static site that any file host can serve over HTTPS.
+
+- **Same weights, more outputs.** [`layers.py`](train/handnet/layers.py) makes a copy of the
+  model that also returns 8 of its inner layers, 928 maps in all, and checks that its answer
+  has not changed.
+- **Same results as Python.** Tests hold the browser's boxes against `motion/hands.py`.
+- **Tracking.** The detector misses some hands, so each track predicts where its hand went
+  and draws a dashed box until it is seen again ([`tracker.js`](demo/tracker.js)).
+- **Reading the maps.** Brightness is distance from that filter's own median, and the outermost
+  cells are left black ([`layers.js`](demo/layers.js)).
+
+## The same network on cars
+
+[`train/carnet/`](train/carnet) trains the hand network again, from zero, to find vehicles seen
+from above. The design, targets and loss are HandNet's, unchanged, and the tracker is the one
+above. Cars, vans, buses and trucks are one class; motorcycles were left out.
+
+| Checked on | Vehicles found | Boxes that were right |
+|---|---|---|
+| 180 test photos, same places as the training photos | 97% of 9,100 | 97% |
+| 9 frames of a drone clip from another city, road only, counted by eye | 308 of 318 | 308 of 308 |
+
+The second row is small: one clip, and stopped cars appear in several frames. In the last four
+frames the drone is lower, so the picture was shrunk to keep cars the size they were in training;
+without that the network mostly misses them. Off the road it also boxes rooftop air
+conditioners, and it found 1 of 7 motorbikes it was never taught.
+
+[`city.py`](train/carnet/city.py) makes the video on
+[adambisa.dev](https://adambisa.dev/work/motion-detection). See
+[`train/README.md`](train/README.md#car-network) to rebuild it.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/). Python 3.13 is installed for you.
